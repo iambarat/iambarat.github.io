@@ -312,3 +312,25 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0; font: 0.8rem var(--
   html { scroll-behavior: auto; }
   .cursor { animation: none; }
 }
+
+/* Favorite bands / albums (other-than-work page) */
+.faves { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2rem; max-width: 44rem; }
+.faves h3 { font: 500 0.85rem var(--mono); color: var(--muted); margin: 0 0 0.75rem; }
+.fave-list { list-style: none; counter-reset: fave; margin: 0; padding: 0; }
+.fave-list li {
+  counter-increment: fave; display: flex; align-items: center; gap: 0.9rem; min-height: 3.5rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--line); color: var(--text);
+}
+.fave-list li:last-child { border-bottom: 0; }
+.fave-list li::before { content: counter(fave, decimal-leading-zero); font: 0.75rem var(--mono); color: var(--accent); flex: none; }
+.fave-list li span:not(.band-logo) { color: var(--muted); font-size: 0.9rem; margin-left: auto; text-align: right; }
+.fave-list li.tbd { color: var(--muted); font: 0.85rem var(--mono); font-style: italic; }
+@media (max-width: 560px) { .faves { grid-template-columns: 1fr; gap: 1.5rem; } }
+.band-logo {
+  width: 4rem; height: 2.5rem; flex: none; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+  font: 600 0.8rem var(--mono); color: var(--accent); overflow: hidden;
+}
+.band-logo img { max-width: 3.4rem; max-height: 2rem; width: auto; height: auto; }
+.band-logo img.invert { filter: invert(1); }
+.band-logo.photo img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
